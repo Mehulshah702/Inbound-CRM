@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "bmewburn.vscode-intelephense-client",
+    "laravel.vscode-laravel",
+    "onecentlab.laravel-blade",
+    "xdebug.php-debug",
+    "editorconfig.editorconfig",
+    "mikestead.dotenv",
+    "qwtel.sqlite-viewer",
+    "ms-vscode.powershell",
+    "eamodio.gitlens"
+  ],
+  "unwantedRecommendations": [
+    "vscode.php-language-features"
+  ]
+}

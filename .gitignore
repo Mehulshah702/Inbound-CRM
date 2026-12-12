@@ -1,0 +1,40 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+/storage/php
+/database/companies/
+
+# ---- Added before the first push to GitHub (public repo): nothing below may ever be committed ----
+# Everything in storage: logs, uploads, Data room files, WhatsApp media, sessions, caches, old update archives,
+# .env backups and database copies. setup.ps1 / start.sh recreate the empty folders Laravel needs.
+/storage/*
+# Live databases and the WhatsApp login (wa-gateway/.gitignore also covers data/, node_modules and .env)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+/wa-gateway/data/
+.env.bak*
+*.env.bak*
+# Build output: the 154 MB installer zip is over GitHub's 100 MB file limit
+/Windows-Installer/
+*.tgz
+# Keep the VS Code dev-kit config (tasks, launch, settings) in the repo
+!/.vscode/
+.vscode/*.log

@@ -1,0 +1,41 @@
+/* Live work */
+.lv { display: flex; flex-direction: column; gap: 14px; }
+.lv-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .lv-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lv-s { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.lv-s b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.lv-s b.ok { color: var(--ok); } .lv-s b.warn { color: var(--amber); }
+.lv-s small { font-size: 11.5px; color: var(--muted); }
+.lv-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1000px) { .lv-grid { grid-template-columns: 1fr; } }
+.lv-col { display: flex; flex-direction: column; gap: 14px; }
+.lv-card { padding: 14px 16px; }
+.lv-card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.lv-list { display: flex; flex-direction: column; gap: 4px; }
+.lv-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; transition: background .15s; }
+a.lv-row:hover { background: var(--glass-2); }
+.lv-row b { display: block; font-size: 13px; font-weight: 600; } .lv-row small { display: block; font-size: 12px; color: var(--muted); }
+.lv-row .grow { flex: 1; min-width: 0; }
+.lv-av { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--mint) 15%, transparent); color: var(--mint); font-weight: 700; font-size: 13px; }
+.lv-av.now { background: var(--mint); color: var(--mint-ink); animation: lv-breathe 1.6s ease-in-out infinite; }
+@keyframes lv-breathe { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--mint) 18%, transparent); } }
+.lv-num { text-align: right; } .lv-num b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.lv-steps { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.lv-step { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--glass-2); color: var(--muted); }
+.lv-step.done { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.lv-step.run { background: color-mix(in srgb, var(--mint) 16%, transparent); color: var(--mint); animation: lv-blink 1s ease-in-out infinite alternate; }
+.lv-step.warn { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); }
+@keyframes lv-blink { from { opacity: .55; } to { opacity: 1; } }
+.lv-bar { height: 5px; margin: 6px 0 4px; border-radius: 999px; background: var(--glass-2); overflow: hidden; }
+.lv-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--mint), var(--ok)); transition: width .6s ease; }
+.lv-wait { font-size: 11.5px; } .lv-cd { font-variant-numeric: tabular-nums; color: var(--ink); }
+.lv-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--muted); } .lv-dot.working { background: var(--mint); animation: lv-blink .8s infinite alternate; }
+.lv-empty { margin: 4px 2px; font-size: 12.5px; color: var(--muted); }
+.lv-feedcard { position: sticky; top: 76px; max-height: calc(100vh - 100px); display: flex; flex-direction: column; }
+.lv-feed { list-style: none; margin: 0; padding: 0 2px 0 0; overflow-y: auto; display: flex; flex-direction: column; }
+.lv-ev { display: flex; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.lv-ev time { flex: none; width: 62px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.lv-ev a { color: inherit; } .lv-ev b { font-weight: 600; }
+.lv-ev.fresh { animation: lv-new 1.4s ease both; }
+@keyframes lv-new { 0% { opacity: 0; transform: translateY(-8px); background: color-mix(in srgb, var(--mint) 20%, transparent); } 30% { opacity: 1; transform: none; } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .lv-ev.fresh, .lv-step.run, .lv-av.now, .lv-dot.working { animation: none; } }

@@ -1,0 +1,32 @@
+{
+  // Optional: step-through debugging with Xdebug (see guide, step 9). Start Pilot first, then press F5 here.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Listen for Xdebug (Pilot web + engine)",
+      "type": "php",
+      "request": "launch",
+      "port": 9003
+    },
+    {
+      "name": "Debug one engine round (pilot:tick)",
+      "type": "php",
+      "request": "launch",
+      "program": "${workspaceFolder}/artisan",
+      "args": ["pilot:tick"],
+      "cwd": "${workspaceFolder}",
+      "port": 0,
+      "runtimeArgs": ["-dxdebug.start_with_request=yes"],
+      "env": { "XDEBUG_MODE": "debug,develop", "XDEBUG_CONFIG": "client_port=${port}" }
+    },
+    {
+      "name": "Debug WhatsApp gateway (Node)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/wa-gateway",
+      "program": "${workspaceFolder}/wa-gateway/src/index.js",
+      "env": { "PORT": "3101" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

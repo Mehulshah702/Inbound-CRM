@@ -1,0 +1,82 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Pilot: setup (first time / after pulling new code)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-dev/setup.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pilot: start (SAFE - website only, no WhatsApp, no engine)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-dev/start.ps1 -NoGateway -NoEngine",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Pilot: safe mode ON (AI replies off, WhatsApp numbers inactive)",
+      "type": "shell",
+      "command": "php windows-dev/safe-mode.php on",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pilot: safe mode status",
+      "type": "shell",
+      "command": "php windows-dev/safe-mode.php status",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pilot: safe mode OFF (only when no other computer uses the WhatsApp number)",
+      "type": "shell",
+      "command": "php windows-dev/safe-mode.php off",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pilot: start EVERYTHING (live WhatsApp + AI engine - see the guide first)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-dev/start.ps1",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Pilot: start without WhatsApp gateway",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-dev/start.ps1 -NoGateway",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Pilot: stop leftovers",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows-dev/stop.ps1",
+      "problemMatcher": []
+    },
+    { "label": "Pilot: migrate", "type": "shell", "command": "php artisan migrate", "problemMatcher": [] },
+    { "label": "Pilot: one engine round (pilot:tick)", "type": "shell", "command": "php artisan pilot:tick", "problemMatcher": [] },
+    { "label": "Pilot: clear caches", "type": "shell", "command": "php artisan optimize:clear", "problemMatcher": [] },
+    { "label": "Pilot: list routes", "type": "shell", "command": "php artisan route:list", "problemMatcher": [] },
+    {
+      "label": "Pilot: watch laravel.log",
+      "type": "shell",
+      "command": "Get-Content storage/logs/laravel.log -Tail 60 -Wait",
+      "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "isBackground": true, "problemMatcher": []
+    },
+    {
+      "label": "Pilot: watch gateway log",
+      "type": "shell",
+      "command": "Get-Content storage/logs/wa-gateway.log -Tail 60 -Wait",
+      "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "isBackground": true, "problemMatcher": []
+    },
+    {
+      "label": "Pilot: watch engine log",
+      "type": "shell",
+      "command": "Get-Content storage/logs/engine.log -Tail 60 -Wait",
+      "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "isBackground": true, "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+    "name": "pilot/business-suite",
+    "type": "project",
+    "description": "Pilot Business Suite",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.1",
+        "guzzlehttp/guzzle": "^7.2",
+        "laravel/framework": "^10.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "git",
+            "url": "https://github.com/laravel/framework"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/brick/math"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/composer/semver"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/doctrine/inflector"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/doctrine/lexer"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/dragonmantank/cron-expression"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/egulias/EmailValidator"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/fruitcake/php-cors"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/guzzle/uri-template"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/guzzle/guzzle"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/guzzle/promises"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/guzzle/psr7"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/laravel/prompts"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/laravel/serializable-closure"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/thephpleague/commonmark"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/thephpleague/config"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/thephpleague/flysystem"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/thephpleague/flysystem-local"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/thephpleague/mime-type-detection"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/dflydev/dflydev-dot-access-data"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/nette/schema"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/nette/utils"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/Seldaek/monolog"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/CarbonPHP/carbon"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/CarbonPHP/carbon-doctrine-types"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/nunomaduro/termwind"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/container"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/log"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/simple-cache"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/event-dispatcher"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/clock"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/http-message"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/http-factory"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/php-fig/http-client"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/ramsey/uuid"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/ramsey/collection"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/tijsverkoyen/CssToInlineStyles"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/vlucas/phpdotenv"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/GrahamCampbell/Result-Type"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/schmittjoh/php-option"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/voku/portable-ascii"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/ralouphie/getallheaders"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/console"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/error-handler"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/finder"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/http-foundation"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/http-kernel"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/mailer"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/mime"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/process"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/routing"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/uid"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/var-dumper"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/css-selector"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/deprecation-contracts"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/service-contracts"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/event-dispatcher"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/event-dispatcher-contracts"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/string"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/translation"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/translation-contracts"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-mbstring"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-ctype"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-intl-grapheme"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-intl-normalizer"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-intl-idn"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-php80"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-php83"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-uuid"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/symfony/polyfill-php72"
+        },
+        {
+            "packagist.org": false
+        }
+    ]
+}
