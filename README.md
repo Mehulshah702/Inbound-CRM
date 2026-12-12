@@ -226,3 +226,6 @@ database/migrations/2026_11_16_000001_create_pilot_tables.php
 - Reading Meta ad spend automatically: spend is entered by hand per day.
 - Voice notes and images from customers arrive as `[audio]` / `[image]` markers; the AI does not interpret them yet.
 - The official WhatsApp Business API as a second channel type.
+
+
+XXXXXXXXXXXXXXXXXXXXXXXXXXX
